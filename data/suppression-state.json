@@ -1,62 +1,62 @@
 {
   "MSFT": {
-    "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 1,
+    "last_updated": "2026-11-30"
   },
   "NVDA": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "IBM": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "GOOGL": {
-    "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 1,
+    "last_updated": "2026-11-30"
   },
   "JPM": {
     "quiet_streak": 1,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "UNH": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "LMT": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "AMD": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "HD": {
-    "quiet_streak": 2,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 0,
+    "last_updated": "2026-11-30"
   },
   "PG": {
-    "quiet_streak": 7,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 12,
+    "last_updated": "2026-11-30"
   },
   "BP": {
-    "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 3,
+    "last_updated": "2026-11-30"
   },
   "CMI": {
-    "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 3,
+    "last_updated": "2026-11-30"
   },
   "NEE": {
-    "quiet_streak": 2,
-    "last_updated": "2026-11-23"
+    "quiet_streak": 4,
+    "last_updated": "2026-11-30"
   },
   "SNDK": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   },
   "COHR": {
     "quiet_streak": 0,
-    "last_updated": "2026-11-23"
+    "last_updated": "2026-11-30"
   }
 }
