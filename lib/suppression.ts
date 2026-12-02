@@ -16,6 +16,9 @@ const DEFAULT_STATE_PATH = path.join(__dirname, '..', 'data', 'suppression-state
 interface QuietEntry {
   quiet_streak: number;
   last_updated: string;
+  // Streak as it stood before `last_updated`'s run. Lets a same-day rerun
+  // recompute from the right base instead of counting the day twice.
+  prev_streak?: number;
 }
 type SuppressionState = Record<string, QuietEntry>;
 
@@ -37,6 +40,17 @@ function isQuiet(brief: TickerBrief): boolean {
     brief.signal === 'neutral' &&
     brief.confidence < THRESHOLDS.LOW_CONFIDENCE_THRESHOLD
   );
+}
+
+// The streak to build today's count on. A rerun for a date already recorded
+// starts from the pre-run value so one day never counts twice.
+function baseStreak(entry: QuietEntry | undefined, date: string): number {
+  if (!entry) return 0;
+  if (entry.last_updated !== date) return entry.quiet_streak;
+  if (entry.prev_streak !== undefined) return entry.prev_streak;
+  // Legacy entry written before prev_streak existed: a positive streak dated
+  // today already includes today's increment.
+  return Math.max(0, entry.quiet_streak - 1);
 }
 
 export interface SuppressionResult {
@@ -62,9 +76,9 @@ export function updateSuppression(
   for (const brief of briefs) {
     if (!coreTickers.has(brief.ticker)) continue; // core-only
 
-    const prev = state[brief.ticker]?.quiet_streak ?? 0;
+    const prev = baseStreak(state[brief.ticker], date);
     const next = isQuiet(brief) ? prev + 1 : 0;
-    state[brief.ticker] = { quiet_streak: next, last_updated: date };
+    state[brief.ticker] = { quiet_streak: next, last_updated: date, prev_streak: prev };
     streaks[brief.ticker] = next;
 
     if (next >= THRESHOLDS.QUIET_SUPPRESS_DAYS) suppressed.push(brief.ticker);

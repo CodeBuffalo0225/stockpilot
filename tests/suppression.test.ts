@@ -68,6 +68,34 @@ describe('updateSuppression (quiet-streak repeat suppression)', () => {
     expect(result.streaks.MSFT).toBe(0);
   });
 
+  it('does not double-count a quiet day when the same date is rerun', () => {
+    const core = new Set(['MSFT']);
+    updateSuppression([brief('MSFT', 'neutral', 3)], core, '2026-01-01', statePath);
+    updateSuppression([brief('MSFT', 'neutral', 3)], core, '2026-01-02', statePath);
+    const rerun = updateSuppression([brief('MSFT', 'neutral', 3)], core, '2026-01-02', statePath);
+    expect(rerun.streaks.MSFT).toBe(2);
+    const next = updateSuppression([brief('MSFT', 'neutral', 3)], core, '2026-01-03', statePath);
+    expect(next.streaks.MSFT).toBe(3);
+  });
+
+  it('a same-day rerun that turns quiet builds on the pre-run streak', () => {
+    const core = new Set(['MSFT']);
+    updateSuppression([brief('MSFT', 'neutral', 3)], core, '2026-01-01', statePath);
+    updateSuppression([brief('MSFT', 'bullish', 3)], core, '2026-01-02', statePath);
+    const rerun = updateSuppression([brief('MSFT', 'neutral', 3)], core, '2026-01-02', statePath);
+    expect(rerun.streaks.MSFT).toBe(2);
+  });
+
+  it('handles legacy state without prev_streak on a same-day rerun', () => {
+    const core = new Set(['PG']);
+    fs.writeFileSync(
+      statePath,
+      JSON.stringify({ PG: { quiet_streak: 14, last_updated: '2026-01-02' } })
+    );
+    const rerun = updateSuppression([brief('PG', 'neutral', 3)], core, '2026-01-02', statePath);
+    expect(rerun.streaks.PG).toBe(14);
+  });
+
   it('never suppresses tickers outside the core set (momentum sleeve names)', () => {
     const core = new Set(['MSFT']);
     let result;
