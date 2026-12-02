@@ -12,6 +12,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { CLAUDE_MODEL } from './claude';
 import { fetchSpotQuote } from './marketdata';
 import { TickerBriefSchema } from './schemas';
+import { fetchRecentFilings, describeFilings } from './edgar';
 
 export interface TickerBrief {
   ticker: string;
@@ -22,7 +23,7 @@ export interface TickerBrief {
   confidence: number;
   price: string;
   change_pct: string;
-  source: 'perplexity' | 'fmp' | 'failed';
+  source: 'edgar' | 'perplexity' | 'fmp' | 'failed';
 }
 
 const DEBUG = process.env.SCRAPER_DEBUG === 'true';
@@ -95,14 +96,14 @@ async function extractSignalFromHeadlines(
   const anthropic = getAnthropicClient();
   const response = await anthropic.messages.create({
     model: CLAUDE_MODEL,
-    max_tokens: 200,
+    max_tokens: 400,
     system:
       'You are a financial signal extractor. Return ONLY valid JSON. No preamble.',
     messages: [
       {
         role: 'user',
         content: `Ticker: ${ticker}
-Today's headlines:
+Recent news and SEC filings (dated):
 ${headlines.map((h, i) => `${i + 1}. ${h}`).join('\n')}
 Price: ${price || 'unknown'}
 Change: ${change || 'unknown'}
@@ -235,6 +236,41 @@ export async function scrapePerplexityFinance(
     return null;
   } finally {
     await browser.close().catch(() => {});
+  }
+}
+
+// ---------- Source 1b: SEC EDGAR filings (public domain) ----------
+// Primary news input. Returns null when there is nothing to report (no
+// filings in the window) or EDGAR is unavailable, so the caller falls
+// back to the quote-only brief. Never synthesizes a filing.
+export async function fetchEdgarBrief(
+  ticker: string,
+  lookbackDays = 7
+): Promise<TickerBrief | null> {
+  const res = await fetchRecentFilings(ticker, lookbackDays);
+  if (!res.ok) {
+    console.warn(
+      `[EDGAR] ${ticker} ${res.reason}${res.detail ? `: ${res.detail}` : ''}`
+    );
+    return null;
+  }
+  const lines = describeFilings(ticker, res.filings);
+  if (lines.length === 0) {
+    if (DEBUG) console.log(`[EDGAR] ${ticker} no news filings in ${lookbackDays}d`);
+    return null;
+  }
+  const quote = await fetchQuoteCompat(ticker);
+  try {
+    const brief = await extractSignalFromHeadlines(
+      ticker,
+      lines,
+      quote?.price ?? null,
+      quote?.change_pct ?? null
+    );
+    return { ...brief, source: 'edgar' };
+  } catch (err) {
+    console.error(`[EDGAR] Extractor failed for ${ticker}:`, (err as Error).message);
+    return null;
   }
 }
 

@@ -1,7 +1,8 @@
-// Agent 1 — Scraper (v2). Replaces agent1-news-puller.ts.
-// Per skill: stockpilot-news-scraper.
-// Playwright runs SERIAL with 2s delay (avoid bot detection).
-// FMP fallback fires if Perplexity Finance returns nothing.
+// Agent 1 — News (v3). Replaces agent1-news-puller.ts.
+// Primary: SEC EDGAR filings (public domain, fair-access compliant).
+// The Perplexity Finance scrape is no longer called: its terms bar
+// automated access. scrapePerplexityFinance stays in lib/scraper.ts, unused.
+// FMP quote-only fallback fires when a ticker has no recent filings.
 
 // Force override — parent shell may export empty ANTHROPIC_API_KEY etc.
 import * as dotenv from 'dotenv';
@@ -11,7 +12,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import {
-  scrapePerplexityFinance,
+  fetchEdgarBrief,
   fetchFMPBrief,
   type TickerBrief,
 } from '../lib/scraper';
@@ -34,15 +35,15 @@ export async function runAgent1(
 
   for (const stock of watchlist) {
     const ticker = stock.ticker;
-    console.log(`[Agent1] Scraping ${ticker}...`);
+    console.log(`[Agent1] Pulling filings for ${ticker}...`);
 
     try {
-      // Primary: Perplexity Finance via Playwright
-      let brief = await scrapePerplexityFinance(ticker);
+      // Primary: SEC EDGAR filings
+      let brief = await fetchEdgarBrief(ticker);
 
-      // Fallback: FMP free tier
+      // Fallback: FMP quote-only brief
       if (!brief) {
-        console.log(`[Agent1] ${ticker} — Perplexity empty, trying FMP...`);
+        console.log(`[Agent1] ${ticker} — no EDGAR brief, trying FMP quote...`);
         brief = await fetchFMPBrief(ticker);
       }
 
@@ -57,9 +58,6 @@ export async function runAgent1(
     } catch (err) {
       console.error(`[Agent1] ${ticker} unexpected error:`, (err as Error).message);
     }
-
-    // Polite delay between Playwright runs to avoid rate-limiting / detection.
-    await new Promise((r) => setTimeout(r, 2000));
   }
 
   console.log(
