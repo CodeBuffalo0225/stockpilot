@@ -1,77 +1,77 @@
 {
   "MSFT": {
-    "quiet_streak": 0,
-    "last_updated": "2026-12-07",
+    "quiet_streak": 1,
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   },
   "NVDA": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
-    "prev_streak": 1
+    "last_updated": "2026-12-14",
+    "prev_streak": 0
   },
   "IBM": {
-    "quiet_streak": 0,
-    "last_updated": "2026-12-07",
-    "prev_streak": 0
+    "quiet_streak": 2,
+    "last_updated": "2026-12-14",
+    "prev_streak": 1
   },
   "GOOGL": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   },
   "JPM": {
-    "quiet_streak": 4,
-    "last_updated": "2026-12-07",
-    "prev_streak": 3
+    "quiet_streak": 0,
+    "last_updated": "2026-12-14",
+    "prev_streak": 0
   },
   "UNH": {
-    "quiet_streak": 1,
-    "last_updated": "2026-12-07",
+    "quiet_streak": 0,
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   },
   "LMT": {
-    "quiet_streak": 0,
-    "last_updated": "2026-12-07",
+    "quiet_streak": 3,
+    "last_updated": "2026-12-14",
     "prev_streak": 2
   },
   "AMD": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   },
   "HD": {
-    "quiet_streak": 4,
-    "last_updated": "2026-12-07",
-    "prev_streak": 3
+    "quiet_streak": 0,
+    "last_updated": "2026-12-14",
+    "prev_streak": 7
   },
   "PG": {
-    "quiet_streak": 17,
-    "last_updated": "2026-12-07",
-    "prev_streak": 16
+    "quiet_streak": 3,
+    "last_updated": "2026-12-14",
+    "prev_streak": 2
   },
   "BP": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
-    "prev_streak": 0
+    "last_updated": "2026-12-14",
+    "prev_streak": 3
   },
   "CMI": {
     "quiet_streak": 1,
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   },
   "NEE": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
-    "prev_streak": 8
+    "last_updated": "2026-12-14",
+    "prev_streak": 0
   },
   "SNDK": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   },
   "COHR": {
     "quiet_streak": 0,
-    "last_updated": "2026-12-07",
+    "last_updated": "2026-12-14",
     "prev_streak": 0
   }
 }
